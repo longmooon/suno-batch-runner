@@ -1,0 +1,29 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Node (only if you add tooling later)
+node_modules/
+npm-debug.log*
+
+# Build artifacts / packaged extension
+*.zip
+*.xpi
+*.crx
+web-ext-artifacts/
+dist/
+
+# Don't commit generated audio or personal prompt libraries
+*.wav
+*.mp3
+*.mp4
+/samples*/
+/Batch */
+prompts*.md
+suno_batch/

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      width: 320px; margin: 0; padding: 14px;
+      font: 13px/1.45 -apple-system, system-ui, sans-serif;
+      background: #16161a; color: #e8e8ea;
+    }
+    h1 { font-size: 14px; margin: 0 0 2px; }
+    .sub { color: #8a8a92; font-size: 11px; margin: 0 0 12px; }
+    label { display: block; margin: 10px 0 4px; color: #c7c7cf; }
+    input[type="number"] { width: 70px; }
+    input, button { font: inherit; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .check { margin: 6px 0; }
+    .btns { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+    button {
+      flex: 1 1 auto; padding: 8px 10px; border: 0; border-radius: 8px;
+      background: #2a2a32; color: #fff; cursor: pointer; min-width: 64px;
+    }
+    button.primary { background: #2f6df6; }
+    button:disabled { opacity: .45; cursor: default; }
+    #status {
+      margin-top: 12px; padding: 8px; border-radius: 8px;
+      background: #1d1d23; font-size: 12px; white-space: pre-wrap;
+    }
+    .bar { height: 6px; background: #2a2a32; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; width: 0; background: #2f6df6; transition: width .2s; }
+    .warn { color: #e0a84e; font-size: 11px; margin-top: 8px; }
+    a { color: #8ab4ff; }
+    hr { border: 0; border-top: 1px solid #2a2a32; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <h1>Suno Batch Runner</h1>
+  <p class="sub">Personal tool. Keep the active tab on <b>suno.com/create</b>.</p>
+
+  <label for="file">1. Load a queue JSON</label>
+  <input type="file" id="file" accept="application/json,.json" />
+  <div id="loaded" class="sub"></div>
+
+  <label for="delay">2. Delay between submissions (seconds)</label>
+  <div class="row">
+    <input type="number" id="delay" min="3" max="600" value="25" />
+    <span class="sub">10 prompts ≈ fills one Pro queue</span>
+  </div>
+
+  <div class="check"><label class="row"><input type="checkbox" id="dlAfter" /> Auto-download WAV after submitting</label></div>
+  <p class="sub">Saves WAV Audio for each finished track. Video is skipped on purpose — it's just animated cover art, not real video.</p>
+
+  <div class="btns">
+    <button id="start" class="primary">Start</button>
+    <button id="pause" disabled>Pause</button>
+    <button id="stop" disabled>Stop</button>
+  </div>
+  <div class="btns">
+    <button id="dlnow">Download all now</button>
+  </div>
+  <p class="sub">Re-runs skip clips already downloaded, so you can grab a big workspace in chunks. <a href="#" id="forget">Forget downloaded</a> to re-download everything.</p>
+
+  <div id="status">Idle.</div>
+  <div class="bar"><i id="bar"></i></div>
+
+  <hr />
+  <p class="sub">Not affiliated with Suno. Automating your own session is a gray area in Suno's Terms. Use a separate Chrome profile.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

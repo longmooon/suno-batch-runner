@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Suno Batch Runner — Options</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      max-width: 680px; margin: 0 auto; padding: 24px 20px 60px;
+      font: 14px/1.5 -apple-system, system-ui, sans-serif;
+      background: #16161a; color: #e8e8ea;
+    }
+    h1 { font-size: 18px; margin: 0 0 2px; }
+    h2 { font-size: 14px; margin: 26px 0 8px; color: #9fc0ff; border-bottom: 1px solid #2a2a32; padding-bottom: 6px; }
+    p.sub { color: #8a8a92; font-size: 12px; margin: 0 0 16px; }
+    label { display: block; margin: 12px 0 4px; color: #c7c7cf; font-size: 12px; }
+    .hint { color: #7a7a82; font-size: 11px; margin: 2px 0 0; }
+    input[type="text"], input[type="number"] {
+      width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #33333d;
+      border-radius: 7px; background: #1d1d23; color: #e8e8ea; font: inherit;
+    }
+    input[type="number"] { width: 120px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+    .row { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+    .btns { position: sticky; bottom: 0; background: #16161a; padding: 14px 0; margin-top: 24px; display: flex; gap: 10px; border-top: 1px solid #2a2a32; }
+    button { font: inherit; padding: 9px 16px; border: 0; border-radius: 8px; background: #2a2a32; color: #fff; cursor: pointer; }
+    button.primary { background: #2f6df6; }
+    #saved { color: #5fd08a; font-size: 12px; align-self: center; opacity: 0; transition: opacity .2s; }
+    code { background: #23232b; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    details { margin-top: 6px; }
+    summary { cursor: pointer; color: #9fc0ff; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Suno Batch Runner — Options</h1>
+  <p class="sub">
+    Everything here is <b>optional</b>. Blank fields keep the built-in defaults, so an empty
+    form behaves exactly like the stock extension. Saved values override <code>CONFIG</code>
+    in <code>content.js</code> without editing code. Reload the Suno tab after saving.
+  </p>
+
+  <h2>Selectors — text labels</h2>
+  <p class="hint">Comma-separated. Case-insensitive, partial match. Add Suno's new wording here when the UI changes.</p>
+  <div class="grid">
+    <div><label>Styles field labels</label><input type="text" id="labels.styles" placeholder="Styles, Style of Music, Style" /></div>
+    <div><label>Exclude-styles labels</label><input type="text" id="labels.exclude" placeholder="Exclude styles" /></div>
+    <div><label>Lyrics field labels</label><input type="text" id="labels.lyrics" placeholder="Lyrics" /></div>
+    <div><label>Instrumental toggle text</label><input type="text" id="instrumentalText" placeholder="Instrumental" /></div>
+    <div><label>Create button text</label><input type="text" id="createButtonText" placeholder="Create" /></div>
+    <div><label>Never-click text (filtered)</label><input type="text" id="notCreateText" placeholder="custom model, cover, persona" /></div>
+    <div><label>Song ••• button aria-label</label><input type="text" id="download.moreButtonAria" placeholder="More, Options, More Actions" /></div>
+    <div><label>Song ••• button text</label><input type="text" id="download.moreButtonText" placeholder="⋯, ..., •••" /></div>
+    <div><label>Download menu item text</label><input type="text" id="download.downloadItemText" placeholder="Download" /></div>
+    <div><label>WAV item text</label><input type="text" id="download.wavItemText" placeholder="WAV Audio, WAV" /></div>
+    <div><label>MP3 item text (fallback)</label><input type="text" id="download.mp3ItemText" placeholder="MP3 Audio, MP3" /></div>
+    <div><label>Modal "Download File" button</label><input type="text" id="download.downloadFileButtonText" placeholder="Download File" /></div>
+  </div>
+
+  <details>
+    <summary>Advanced: hard CSS-selector overrides (win over text search)</summary>
+    <div class="grid">
+      <div><label>Styles selector</label><input type="text" id="override.stylesSelector" placeholder="e.g. textarea[data-testid='tag-input']" /></div>
+      <div><label>Exclude selector</label><input type="text" id="override.excludeSelector" /></div>
+      <div><label>Lyrics selector</label><input type="text" id="override.lyricsSelector" /></div>
+      <div><label>Create button selector</label><input type="text" id="override.createSelector" /></div>
+    </div>
+  </details>
+
+  <h2>Timing (milliseconds)</h2>
+  <div class="grid">
+    <div><label>After field fill</label><input type="number" id="timing.afterFieldFill" placeholder="350" /></div>
+    <div><label>After Create click</label><input type="number" id="timing.afterCreateClick" placeholder="1800" /></div>
+    <div><label>Menu open</label><input type="number" id="timing.menuOpen" placeholder="600" /></div>
+    <div><label>Submenu open</label><input type="number" id="timing.submenuOpen" placeholder="700" /></div>
+    <div><label>Prep wait (URL appears)</label><input type="number" id="timing.prepWait" placeholder="20000" /></div>
+    <div><label>After download click</label><input type="number" id="timing.afterDownloadClick" placeholder="2500" /></div>
+    <div><label>Download timeout (per file)</label><input type="number" id="timing.downloadTimeout" placeholder="180000" /></div>
+    <div><label>Between downloads</label><input type="number" id="timing.betweenDownloads" placeholder="1200" /></div>
+  </div>
+
+  <h2>Download walker</h2>
+  <div class="grid">
+    <div><label>Max rows per pass</label><input type="number" id="download.maxRows" placeholder="500" /></div>
+  </div>
+
+  <h2>Retry &amp; error handling</h2>
+  <p class="hint">Defaults (1 / 1 / off) reproduce the original behavior: one try each, and a submit error stops the run.</p>
+  <div class="grid">
+    <div><label>Submit attempts per prompt</label><input type="number" id="retry.submitAttempts" placeholder="1" min="1" /></div>
+    <div><label>Download attempts per WAV</label><input type="number" id="retry.downloadAttempts" placeholder="1" min="1" /></div>
+  </div>
+  <div class="row"><input type="checkbox" id="retry.skipOnError" /><label style="margin:0">Skip a failed prompt and continue (instead of stopping the run)</label></div>
+
+  <h2>Console</h2>
+  <div class="row"><input type="checkbox" id="sbrDebug" /><label style="margin:0">Enable <code>[SBR]</code> debug logging in the page console</label></div>
+
+  <div class="btns">
+    <button class="primary" id="save">Save</button>
+    <button id="reset">Reset all to defaults</button>
+    <span id="saved">Saved ✓ — reload the Suno tab.</span>
+  </div>
+
+  <script src="compat.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

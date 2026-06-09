@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Suno Batch Runner (DIY)",
+  "version": "1.7.0",
+  "description": "Batch-submit prompts from a JSON file to suno.com and auto-download WAV via Chrome's downloads API. Personal tool, not affiliated with Suno.",
+  "permissions": ["storage", "tabs", "downloads", "debugger"],
+  "host_permissions": ["https://suno.com/*"],
+  "background": { "service_worker": "background.js" },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Suno Batch Runner",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://suno.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["https://suno.com/*"]
+    }
+  ]
+}

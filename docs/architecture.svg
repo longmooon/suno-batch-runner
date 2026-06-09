@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" font-family="-apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="920" height="460" fill="#ffffff"/>
+  <text x="460" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#16161a">Suno Batch Runner — data flow</text>
+  <text x="460" y="64" text-anchor="middle" font-size="13" fill="#6b6b76">Why downloads actually save: sniff the URL, hand it to the Downloads API, wait for "complete".</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#2f6df6"/>
+    </marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 z" fill="#2aa269"/>
+    </marker>
+  </defs>
+
+  <!-- Popup -->
+  <rect x="40" y="110" width="180" height="80" rx="12" fill="#eef2ff" stroke="#2f6df6" stroke-width="1.5"/>
+  <text x="130" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#16161a">popup.js</text>
+  <text x="130" y="162" text-anchor="middle" font-size="11" fill="#5a5a64">control panel:</text>
+  <text x="130" y="178" text-anchor="middle" font-size="11" fill="#5a5a64">load queue, Start/Stop</text>
+
+  <!-- content -->
+  <rect x="360" y="100" width="200" height="100" rx="12" fill="#eef2ff" stroke="#2f6df6" stroke-width="1.5"/>
+  <text x="460" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#16161a">content.js</text>
+  <text x="460" y="154" text-anchor="middle" font-size="11" fill="#5a5a64">fills form, pointer-event</text>
+  <text x="460" y="170" text-anchor="middle" font-size="11" fill="#5a5a64">clicks, scrolls list,</text>
+  <text x="460" y="186" text-anchor="middle" font-size="11" fill="#5a5a64">CONFIG selectors</text>
+
+  <!-- inject -->
+  <rect x="360" y="300" width="200" height="86" rx="12" fill="#fff7e6" stroke="#e0a84e" stroke-width="1.5"/>
+  <text x="460" y="330" text-anchor="middle" font-size="15" font-weight="700" fill="#16161a">inject.js</text>
+  <text x="460" y="352" text-anchor="middle" font-size="11" fill="#5a5a64">runs in PAGE context;</text>
+  <text x="460" y="368" text-anchor="middle" font-size="11" fill="#5a5a64">patches fetch/XHR → WAV URL</text>
+
+  <!-- background -->
+  <rect x="700" y="100" width="180" height="100" rx="12" fill="#eafaf1" stroke="#2aa269" stroke-width="1.5"/>
+  <text x="790" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#16161a">background.js</text>
+  <text x="790" y="154" text-anchor="middle" font-size="11" fill="#5a5a64">chrome.downloads</text>
+  <text x="790" y="170" text-anchor="middle" font-size="11" fill="#5a5a64">+ onChanged</text>
+  <text x="790" y="186" text-anchor="middle" font-size="11" fill="#5a5a64">completion handshake</text>
+
+  <!-- disk -->
+  <rect x="700" y="300" width="180" height="80" rx="12" fill="#f3f3f5" stroke="#9a9aa4" stroke-width="1.5"/>
+  <text x="790" y="335" text-anchor="middle" font-size="15" font-weight="700" fill="#16161a">disk</text>
+  <text x="790" y="357" text-anchor="middle" font-size="11" fill="#5a5a64">named .wav files</text>
+
+  <!-- arrows -->
+  <!-- popup -> content -->
+  <line x1="220" y1="150" x2="356" y2="150" stroke="#2f6df6" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="288" y="142" text-anchor="middle" font-size="11" fill="#2f6df6">cmd: start</text>
+
+  <!-- content -> background (request download) -->
+  <line x1="560" y1="135" x2="696" y2="135" stroke="#2f6df6" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="628" y="127" text-anchor="middle" font-size="11" fill="#2f6df6">save this URL</text>
+
+  <!-- background -> content (complete) -->
+  <line x1="696" y1="168" x2="562" y2="168" stroke="#2aa269" stroke-width="2" marker-end="url(#arrowG)"/>
+  <text x="628" y="186" text-anchor="middle" font-size="11" fill="#2aa269">onChanged: complete</text>
+
+  <!-- inject -> content (post WAV url) -->
+  <line x1="460" y1="300" x2="460" y2="204" stroke="#e0a84e" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="540" y="255" text-anchor="middle" font-size="11" fill="#b5852f">postMessage(WAV url)</text>
+
+  <!-- background -> disk -->
+  <line x1="790" y1="200" x2="790" y2="296" stroke="#2aa269" stroke-width="2" marker-end="url(#arrowG)"/>
+  <text x="790" y="250" text-anchor="middle" font-size="11" fill="#2aa269">downloads.download</text>
+
+  <!-- suno page bracket -->
+  <rect x="345" y="86" width="230" height="316" rx="14" fill="none" stroke="#cfcfd6" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <text x="460" y="418" text-anchor="middle" font-size="11" fill="#9a9aa4">suno.com/create tab</text>
+</svg>

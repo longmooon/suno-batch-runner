@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Example 1 — Warm Ambient Pad",
+    "style": "Warm ambient drone, soft analog synth pad, slow evolving texture, no percussion, steady-state",
+    "excludeStyles": "vocals, singing, lyrics, choir, drop, build-up, riser, aggressive percussion",
+    "lyrics": "[Instrumental]",
+    "instrumental": true,
+    "model": "v5.5"
+  },
+  {
+    "title": "Example 2 — Solo Piano Sketch",
+    "style": "Sparse solo piano, gentle reverb, reflective, loop-friendly, flat dynamics",
+    "excludeStyles": "vocals, singing, lyrics, drums, percussion, build-up",
+    "lyrics": "[Instrumental]",
+    "instrumental": true,
+    "model": "v5.5"
+  },
+  {
+    "title": "Example 3 — Field Texture Bed",
+    "style": "Low-key atmospheric bed, distant strings, subtle tape hiss, calm and continuous",
+    "excludeStyles": "vocals, singing, lyrics, choir, drop, climax",
+    "lyrics": "[Instrumental]",
+    "instrumental": true,
+    "model": "v5.5"
+  }
+]
